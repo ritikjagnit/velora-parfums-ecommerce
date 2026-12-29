@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+velora-frontend/node_modules/
+velora-frontend/dist/
+
+# Backend builds
+velora-backend/target/
+*.jar
+*.war
+*.class
+
+# Environment variables
+.env
+.env.local
+.env.production
+*.env
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
