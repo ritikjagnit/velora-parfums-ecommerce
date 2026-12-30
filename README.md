@@ -6,6 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Storefront-4A1424?style=for-the-badge&logo=cloudflare&logoColor=white)](https://velora-parfums-ecommerce.ritikjagnit.workers.dev/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-Expo_52-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
@@ -46,7 +47,8 @@ VELORA Parfums is engineered as a complete, real-world D2C luxury fragrance stor
   - **Scent & Note Bar** + **Fragrance Finder** + **Concentration & Longevity Comparison Table**
   - 4-Scene **Campaign Film Reel** (`CampaignAdPlayer`) with `.mp4` video support
   - **Guest-to-User Cart Merge** on login, **Razorpay `checkout.js`** integration with server-side HMAC-SHA256 verification, **Cash on Delivery (COD)**, and **Printable PDF Order Invoices**.
-- **Separate Admin SaaS Console (`/admin`):** Role-protected (`ROLE_ADMIN`) dashboard with live revenue/order KPIs, low-stock alerts, product CRUD with **one-click Cloudinary upload**, order status & tracking management, customer management, coupon creation, review moderation, and newsletter subscribers.
+- **Separate Admin SaaS Console (`/admin`):** Role-protected (`ROLE_ADMIN`) dashboard with live revenue/order KPIs, low-stock alerts, product CRUD with **one-click Cloudinary upload**, order fulfillment & courier AWB tracking modal, customer management, coupon creation, review moderation, and newsletter subscribers.
+- **React Native Mobile App (`velora-mobile`):** Cross-platform Android & iOS Expo app sharing the same Spring Boot REST API—featuring Home, Shop, Product Details with PIN checker, persistent Cart with guest-to-user merge, Checkout, Live 5-Step Order Tracking, Wishlist, and EAS Android `.apk` build support.
 - **Spring Boot 3.4 + PostgreSQL Security:** BCrypt password hashing, JWT access + rotating refresh tokens, endpoint rate limiting, pessimistic stock locking (`findByIdForUpdate`) to prevent overselling, `Idempotency-Key` duplicate order protection, and Flyway database migrations.
 
 ---
@@ -65,6 +67,17 @@ velora-frontend/                  # React 19 + Vite + Tailwind + Framer Motion +
     ├── pages/                    # 20 Customer Pages + 4 Admin Console Pages
     ├── services/                 # Axios client with JWT refresh-token rotation
     └── utils/                    # INR formatting, discount & recently viewed helpers
+
+velora-mobile/                    # React Native (Expo SDK 52) Android & iOS App
+├── App.js                        # Bottom Tab & Native Stack Navigation
+├── eas.json                      # EAS Build config (Android APK preview profile)
+└── src/
+    ├── components/               # Reusable ProductCard
+    ├── context/                  # AuthContext, CartContext, WishlistContext
+    ├── data/                     # Offline fallback fragrance catalog
+    ├── screens/                  # Home, Shop, ProductDetail, Cart, Checkout, Account, Orders, OrderTracking, Wishlist
+    ├── services/                 # Axios client with AsyncStorage JWT refresh
+    └── theme/                    # VELORA design tokens
 
 velora-backend/                   # Java 21 + Spring Boot 3.4.3 + PostgreSQL + Flyway
 └── src/main/
@@ -125,6 +138,25 @@ npm run dev
 ```
 Storefront runs on `http://localhost:5173`.
 
+### 4. Mobile App (`velora-mobile` — React Native / Expo)
+```bash
+cd velora-mobile
+cp .env.example .env
+# Set EXPO_PUBLIC_API_BASE_URL to your backend URL (LAN IP for Expo Go or https://... for production)
+npm install
+npm start
+```
+To build an installable Android `.apk` with Expo EAS:
+```bash
+npm install -g eas-cli
+eas login
+eas build -p android --profile preview
+```
+
+### 5. Cloud Deployment
+- **Frontend (Cloudflare Workers Static Assets):** Configured via [wrangler.jsonc](wrangler.jsonc) (`npm --prefix velora-frontend ci && npm --prefix velora-frontend run build`).
+- **Backend + PostgreSQL (1-Click Render Blueprint):** Configured via [render.yaml](render.yaml) and [velora-backend/Dockerfile](velora-backend/Dockerfile).
+
 ---
 
 ## Development Seed Credentials
@@ -145,4 +177,4 @@ Designed & crafted by **Ritik Jagnit** ([@ritikjagnit](https://github.com/ritikj
 ---
 
 ## Keywords & GitHub Topics
-`ecommerce` `react` `vite` `tailwindcss` `framer-motion` `gsap` `lenis` `spring-boot` `java-21` `postgresql` `flyway` `jwt-authentication` `razorpay` `cloudinary` `d2c-ecommerce` `luxury-perfume` `full-stack-ecommerce` `admin-dashboard` `rest-api`
+`ecommerce` `react` `react-native` `expo` `android-apk` `vite` `tailwindcss` `framer-motion` `gsap` `lenis` `spring-boot` `java-21` `postgresql` `flyway` `jwt-authentication` `razorpay` `cloudinary` `cloudflare-workers` `d2c-ecommerce` `luxury-perfume` `full-stack-ecommerce` `admin-dashboard` `rest-api`

@@ -2,6 +2,8 @@
 node_modules/
 velora-frontend/node_modules/
 velora-frontend/dist/
+velora-mobile/node_modules/
+velora-mobile/.expo/
 
 # Backend builds
 velora-backend/target/

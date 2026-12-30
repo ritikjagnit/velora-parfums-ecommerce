@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "VELORA Parfums",
+    "slug": "velora-parfums",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "newArchEnabled": true,
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#350D19"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.velora.parfums"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#350D19"
+      },
+      "package": "com.velora.parfums"
+    },
+    "plugins": [
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "914bbc45-14eb-4dd9-a7f8-9393c6537ebe"
+      }
+    }
+  }
+}
