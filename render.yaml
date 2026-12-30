@@ -1,0 +1,40 @@
+databases:
+  - name: velora-db
+    databaseName: velora_db
+    user: velora_user
+    plan: free
+
+services:
+  - type: web
+    name: velora-backend
+    runtime: docker
+    rootDir: velora-backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: SERVER_PORT
+        value: "8080"
+      - key: PGHOST
+        fromDatabase:
+          name: velora-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: velora-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: velora-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: velora-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: velora-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://velora-parfums-ecommerce.ritikjagnit.workers.dev

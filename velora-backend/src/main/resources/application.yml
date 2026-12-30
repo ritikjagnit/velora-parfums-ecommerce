@@ -9,9 +9,9 @@ spring:
       - optional:file:.env[.properties]
       - optional:file:velora-backend/.env[.properties]
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/velora_db}
-    username: ${DB_USER:postgres}
-    password: ${DB_PASSWORD:postgres}
+    url: ${DB_URL:jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGDATABASE:velora_db}}
+    username: ${DB_USER:${PGUSER:postgres}}
+    password: ${DB_PASSWORD:${PGPASSWORD:postgres}}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
