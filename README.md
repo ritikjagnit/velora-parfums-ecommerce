@@ -4,6 +4,7 @@
 
 **A full-stack, production-grade D2C luxury fragrance e-commerce platform built with React, Vite, Tailwind CSS, Framer Motion, GSAP, Lenis, Java 21, Spring Boot 3.x, PostgreSQL, and Flyway.**
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Storefront-4A1424?style=for-the-badge&logo=cloudflare&logoColor=white)](https://velora-parfums-ecommerce.ritikjagnit.workers.dev/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
@@ -16,6 +17,8 @@
 ---
 
 ## Live Preview & Screenshots
+
+**Live Storefront URL:** [https://velora-parfums-ecommerce.ritikjagnit.workers.dev/](https://velora-parfums-ecommerce.ritikjagnit.workers.dev/)
 
 ### 1. Editorial Hero & Fragrance Lineup
 ![VELORA Parfums Hero](docs/screenshots/home-hero.png)
