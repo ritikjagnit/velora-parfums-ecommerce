@@ -1,0 +1,11 @@
+{
+  "name": "velora-parfums-ecommerce",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./velora-frontend/dist",
+    "not_found_handling": "single-page-application"
+  },
+  "build": {
+    "command": "npm --prefix velora-frontend ci && npm --prefix velora-frontend run build"
+  }
+}
